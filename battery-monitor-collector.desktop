@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=电池监视
+Comment=每 5 分钟采样电量，展示最近 24 小时折线
+# 用 gui 模式打开；采集器会由 service.sh 托管（优先用户级 systemd，不弹密码）
+Exec=/home/easylife/temp/battery-monitor/service.sh start
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+X-GNOME-Autostart-enabled=true

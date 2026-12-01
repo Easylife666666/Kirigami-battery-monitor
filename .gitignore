@@ -1,0 +1,7 @@
+build/
+data/
+data-demo/
+*.png
+*.user
+.cache/
+compile_commands.json

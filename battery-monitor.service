@@ -1,0 +1,19 @@
+[Unit]
+Description=电池监视采集器（每 5 分钟采样 /sys 电量）
+Documentation=file:///home/easylife/temp/battery-monitor/README.md
+After=multi-user.target
+
+[Service]
+Type=simple
+User=easylife
+Group=easylife
+WorkingDirectory=/home/easylife/temp/battery-monitor
+ExecStart=/home/easylife/temp/battery-monitor/build/battery-monitor --collect --interval 300 --data-dir /home/easylife/temp/battery-monitor/data
+Restart=on-failure
+RestartSec=15
+Nice=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

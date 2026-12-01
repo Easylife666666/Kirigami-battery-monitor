@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=电池监视
+Name[en]=Battery Monitor
+Comment=查看电池电量、功率与电压变化曲线
+Exec=/home/easylife/temp/battery-monitor/build/battery-monitor
+Path=/home/easylife/temp/battery-monitor
+Icon=battery
+Terminal=false
+Keywords=battery;power;电量;电池;
+Categories=System;Monitor;
+StartupNotify=true

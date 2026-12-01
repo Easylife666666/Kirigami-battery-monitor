@@ -2,6 +2,7 @@ build/
 data/
 data-demo/
 *.png
+!docs/screenshot.png
 *.user
 .cache/
 compile_commands.json

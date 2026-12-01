@@ -218,6 +218,22 @@ void BatteryChartItem::setBridgeColor(const QColor &c)
     update();
 }
 
+void BatteryChartItem::setPowerChargeColor(const QColor &c)
+{
+    if (m_powerChargeColor == c) return;
+    m_powerChargeColor = c;
+    emit appearanceChanged();
+    update();
+}
+
+void BatteryChartItem::setPowerDischargeColor(const QColor &c)
+{
+    if (m_powerDischargeColor == c) return;
+    m_powerDischargeColor = c;
+    emit appearanceChanged();
+    update();
+}
+
 void BatteryChartItem::setSyncedHoverEpoch(qint64 epoch)
 {
     if (m_syncedHoverEpoch == epoch) return;
@@ -256,6 +272,18 @@ QColor BatteryChartItem::colorForState(VisualState st) const
     case VisualState::Discharging: return m_neutralColor;
     }
     return m_neutralColor;
+}
+
+QColor BatteryChartItem::powerColorForState(VisualState st) const
+{
+    switch (st) {
+    case VisualState::Charging:
+    case VisualState::Full:
+        return m_powerChargeColor;
+    case VisualState::Discharging:
+        return m_powerDischargeColor;
+    }
+    return m_powerDischargeColor;
 }
 
 bool BatteryChartItem::hasValidValue(const Sample &s) const
@@ -404,7 +432,7 @@ void BatteryChartItem::rebuildSeries()
         cr.allPts = run;
         if (run.isEmpty()) continue;
 
-        if (m_chartMode == ChartMode::Battery) {
+        if (m_chartMode == ChartMode::Battery || m_chartMode == ChartMode::Power) {
             SubRun sub;
             sub.state = stateOf(run.first());
             sub.pts << run.first();
@@ -635,6 +663,7 @@ void BatteryChartItem::paint(QPainter *p)
 
             QColor baseCol = m_highlightColor;
             if (m_chartMode == ChartMode::Battery) baseCol = colorForState(sub.state);
+            else if (m_chartMode == ChartMode::Power) baseCol = powerColorForState(sub.state);
             else if (m_chartMode == ChartMode::Voltage) baseCol = m_voltageColor;
 
             QColor topCol = baseCol;
@@ -673,6 +702,7 @@ void BatteryChartItem::paint(QPainter *p)
 
             QColor strokeCol = m_highlightColor;
             if (m_chartMode == ChartMode::Battery) strokeCol = colorForState(sub.state);
+            else if (m_chartMode == ChartMode::Power) strokeCol = powerColorForState(sub.state);
             else if (m_chartMode == ChartMode::Voltage) strokeCol = m_voltageColor;
 
             p->setPen(QPen(strokeCol, 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
@@ -727,6 +757,7 @@ void BatteryChartItem::paint(QPainter *p)
             crossX = xForEpoch(nearest->epoch, pr);
             const double sy = yForValue(valueOf(*nearest), pr);
             if (m_chartMode == ChartMode::Battery) dotColor = colorForState(stateOf(*nearest));
+            else if (m_chartMode == ChartMode::Power) dotColor = powerColorForState(stateOf(*nearest));
             else if (m_chartMode == ChartMode::Voltage) dotColor = m_voltageColor;
             else dotColor = m_highlightColor;
 
@@ -850,6 +881,7 @@ void BatteryChartItem::paint(QPainter *p)
         const double sy = yForValue(valueOf(*nearest), pr);
         QColor dotColor = m_highlightColor;
         if (m_chartMode == ChartMode::Battery) dotColor = colorForState(stateOf(*nearest));
+        else if (m_chartMode == ChartMode::Power) dotColor = powerColorForState(stateOf(*nearest));
         else if (m_chartMode == ChartMode::Voltage) dotColor = m_voltageColor;
 
         p->setPen(QPen(m_backgroundColor, 1.5));

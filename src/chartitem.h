@@ -22,6 +22,8 @@ class BatteryChartItem : public QQuickPaintedItem {
     Q_PROPERTY(QColor negativeColor READ negativeColor WRITE setNegativeColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor voltageColor READ voltageColor WRITE setVoltageColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor bridgeColor READ bridgeColor WRITE setBridgeColor NOTIFY appearanceChanged)
+    Q_PROPERTY(QColor powerChargeColor READ powerChargeColor WRITE setPowerChargeColor NOTIFY appearanceChanged)
+    Q_PROPERTY(QColor powerDischargeColor READ powerDischargeColor WRITE setPowerDischargeColor NOTIFY appearanceChanged)
 
     Q_PROPERTY(qint64 syncedHoverEpoch READ syncedHoverEpoch WRITE setSyncedHoverEpoch NOTIFY syncedHoverEpochChanged)
     Q_PROPERTY(double simulatedHoverRelX READ simulatedHoverRelX WRITE setSimulatedHoverRelX NOTIFY simulatedHoverRelXChanged)
@@ -67,6 +69,12 @@ public:
     QColor bridgeColor() const { return m_bridgeColor; }
     void setBridgeColor(const QColor &c);
 
+    QColor powerChargeColor() const { return m_powerChargeColor; }
+    void setPowerChargeColor(const QColor &c);
+
+    QColor powerDischargeColor() const { return m_powerDischargeColor; }
+    void setPowerDischargeColor(const QColor &c);
+
     qint64 syncedHoverEpoch() const { return m_syncedHoverEpoch; }
     void setSyncedHoverEpoch(qint64 epoch);
 
@@ -111,6 +119,7 @@ private:
     double valueOf(const Sample &s) const;
     bool hasValidValue(const Sample &s) const;
     QColor colorForState(VisualState st) const;
+    QColor powerColorForState(VisualState st) const;
     VisualState stateOf(const Sample &s) const;
     const Sample *nearestSampleToX(double targetX, const QRectF &pr, double maxPx = 42.0) const;
     const Sample *nearestSampleToEpoch(qint64 epoch) const;
@@ -129,6 +138,8 @@ private:
     QColor m_negativeColor = QColor(0xda, 0x44, 0x53);
     QColor m_voltageColor = QColor(0x9b, 0x59, 0xb6);
     QColor m_bridgeColor = QColor(0x7f, 0x8c, 0x8d);
+    QColor m_powerChargeColor = QColor(0x38, 0xbd, 0xf8);
+    QColor m_powerDischargeColor = QColor(0xec, 0x5f, 0x67);
 
     qint64 m_nowEpoch = 0;
     qint64 m_startEpoch = 0;

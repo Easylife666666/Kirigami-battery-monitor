@@ -39,6 +39,8 @@ Kirigami.AbstractCard {
             negativeColor: Kirigami.Theme.negativeTextColor
             voltageColor: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#9b59b6" : "#8e44ad"
             bridgeColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.45)
+            powerChargeColor: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#38BDF8" : "#0EA5E9"
+            powerDischargeColor: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#EC5F67" : "#E04F58"
         }
 
         RowLayout {

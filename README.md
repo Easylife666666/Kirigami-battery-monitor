@@ -2,6 +2,8 @@
 
 KDE Plasma 6 Kirigami 风格的电池监控工具：后台每 5 分钟从 `/sys/class/power_supply/` 采集一次数据并写入本地 `data/battery.csv`，界面自上而下展示 **电量**、**功率**、**电压与能量** 三组联动历史曲线。
 
+> **兼容性说明**：本工具直接读取内核 `/sys/class/power_supply/` 下的属性文件获取电量、功率、电压与电源状态。不同笔记本厂商/内核驱动暴露的节点名、字段或单位可能存在差异，部分机型可能需要按本机 `/sys/class/power_supply/` 实际情况微调 `src/battery.cpp` 后重新编译。
+
 ## 编译
 
 依赖 Qt 6（Core / Gui / Widgets / Qml / Quick / QuickControls2）、CMake、g++，以及运行期模块 `org.kde.kirigami` 与 `qqc2-desktop-style`（Plasma 桌面默认自带）。

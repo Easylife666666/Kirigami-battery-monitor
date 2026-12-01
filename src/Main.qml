@@ -17,6 +17,22 @@ Kirigami.ApplicationWindow {
 
     pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.ToolBar
 
+    readonly property color powerChargeColor: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#38BDF8" : "#0EA5E9"
+    readonly property color powerDischargeColor: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#EC5F67" : "#E04F58"
+
+    function powerNowColor() {
+        switch (backend.statusKind) {
+        case "charging":
+        case "full":
+            return powerChargeColor
+        case "discharging":
+        case "low":
+            return powerDischargeColor
+        default:
+            return Kirigami.Theme.highlightColor
+        }
+    }
+
     function statusLegendColor() {
         switch (backend.statusKind) {
         case "charging": return Kirigami.Theme.positiveTextColor
@@ -115,9 +131,9 @@ Kirigami.ApplicationWindow {
                 mode: "power"
                 chartHeight: 132
                 legendModel: [
-                    { name: "当前功率", color: Kirigami.Theme.highlightColor, value: backend.powerNowText },
-                    { name: "平均放电", color: Kirigami.Theme.neutralTextColor, value: backend.avgDisText },
-                    { name: "平均充电", color: Kirigami.Theme.positiveTextColor, value: backend.avgChgText },
+                    { name: "当前功率", color: app.powerNowColor(), value: backend.powerNowText },
+                    { name: "平均放电", color: app.powerDischargeColor, value: backend.avgDisText },
+                    { name: "平均充电", color: app.powerChargeColor, value: backend.avgChgText },
                     { name: "电源", color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.45), value: backend.acText }
                 ]
             }
